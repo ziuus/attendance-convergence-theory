@@ -1,0 +1,49 @@
+{
+  "target_percent": "75",
+  "courses": [
+    {
+      "name": "Fictional Course A",
+      "attended": 30,
+      "held": 39,
+      "events": [
+        "missed",
+        "missed"
+      ],
+      "remaining_after_events": 3
+    },
+    {
+      "name": "Fictional Course B",
+      "attended": 30,
+      "held": 39,
+      "events": [
+        "missed",
+        "missed"
+      ],
+      "remaining_after_events": 2
+    },
+    {
+      "name": "Fictional Course C",
+      "attended": 17,
+      "held": 20,
+      "events": [
+        "missed",
+        "attended",
+        "attended",
+        "attended",
+        "attended",
+        "attended"
+      ],
+      "remaining_after_events": 0
+    },
+    {
+      "name": "Fictional Course D",
+      "attended": 5,
+      "held": 7,
+      "events": [
+        "cancelled",
+        "pending_leave"
+      ],
+      "remaining_after_events": 2
+    }
+  ]
+}
