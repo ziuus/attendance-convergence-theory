@@ -1,6 +1,6 @@
 # Attendance Convergence Theory (ACT)
 
-For the optional **offline exact-count calculator**, see [START-HERE.md](START-HERE.md) and the [fictional per-course event planner](EVENT-PLAN.md). These are planning arithmetic, not official attendance, leave or exam eligibility determinations.
+For the optional **offline exact-count calculator**, see [START-HERE.md](START-HERE.md) and the [fictional per-course event planner](EVENT-PLAN.md). These are planning arithmetic, not official attendance, leave or exam eligibility determinations. The local distribution name is `attendance-convergence-planner`; do not run generic `pip install attendance` (that name does not identify this project). See the reviewed offline wheel installation instructions before installing.
 
 - [Architecture and implementation boundaries](ARCHITECTURE.md)
 - [Measured installed CLI benchmark and reproducibility](BENCHMARK.md)
@@ -27,7 +27,7 @@ attendance-convergence-theory/
 │
 ├── README.md
 ├── ACT.md
-├── simulation.ipynb
+├── stimulation.ipynb
 ├── LICENSE
 └── images/
 
@@ -60,7 +60,7 @@ This creates a *self-correcting equilibrium*.
 ---
 
 ## 📊 Simulation
-See [`simulation.ipynb`](./simulation.ipynb) for a simple Python-based demonstration of the convergence process.
+See [`stimulation.ipynb`](./stimulation.ipynb) for a simple Python-based demonstration of the convergence process.
 
 ---
 

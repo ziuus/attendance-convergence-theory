@@ -2,3 +2,4 @@ include EVENT-PLAN.md START-HERE.md SOURCE.json
 include examples/event-plan.json test_event_plan.py
 include ARCHITECTURE.md BENCHMARK.md
 include benchmarks/benchmark_cli.py benchmarks/results-2027-01-01.json
+include scripts/install_smoke.py
