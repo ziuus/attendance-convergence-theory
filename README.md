@@ -1,5 +1,7 @@
 # Attendance Convergence Theory (ACT)
 
+For the optional **offline exact-count calculator**, see [START-HERE.md](START-HERE.md) and the [fictional per-course event planner](EVENT-PLAN.md). These are planning arithmetic, not official attendance, leave or exam eligibility determinations.
+
 The **Attendance Convergence Theory (ACT)** describes a natural stabilization phenomenon in attendance behavior.  
 When a student alternates consistently between attending and skipping classes — for example, attending one day and missing the next — their overall attendance percentage gradually converges to a **stable equilibrium** (typically **50%**).
 
