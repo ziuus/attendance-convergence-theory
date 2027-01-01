@@ -1,0 +1,150 @@
+{
+  "format": "attendance-installed-cli-benchmark-v1",
+  "started_utc": "2027-01-01T12:19:07.577000+00:00",
+  "completed_utc": "2027-01-01T12:19:42.275246+00:00",
+  "scope": "fictional inputs; offline local installed CLI process end-to-end; no official eligibility or performance claim beyond this machine",
+  "environment": {
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "logical_cpu_count": 9,
+    "affinity_cpu_count": 9,
+    "cgroup_cpu_max": null,
+    "cgroup_memory_max_bytes": null,
+    "python": "3.12.16",
+    "python_implementation": "CPython"
+  },
+  "wheel": {
+    "filename": "attendance_convergence_planner-0.1.0.dev0-py3-none-any.whl",
+    "bytes": 9086,
+    "sha256": "0ec8d8401842ad11ca73c355f83d862228efe39cc772a55b7febf9364ef12c4f",
+    "module_sha256": {
+      "attendance.py": "0b1536abf2b1552c621bf3058917a07ae35d7d40ef0eb9f7a4208dc0dc15bee2",
+      "event_plan.py": "d58ff9a09e25ef7ab5363bafad1ae6d16efab315b8fedffa4ef2cc05364ff10c"
+    }
+  },
+  "method": {
+    "clock": "perf_counter_ns",
+    "measured": "new installed CLI subprocess start through captured stdout and process exit; JSON validation is outside the timer",
+    "first": "first event-planner invocation after separate fresh venv + wheel install; excludes install time; OS page cache not flushed",
+    "warm": "new CLI processes in final installed venv; three discarded warmups per workload, then alternating workloads",
+    "p50": "median",
+    "p95": "nearest rank ceil(0.95*n); small first-run sample"
+  },
+  "workloads": {
+    "8": {
+      "courses": 8,
+      "event_count": 44,
+      "input_bytes": 1301,
+      "input_sha256": "9cbe274ce12291198d296128da96d7c0ade42088aa3890559bc7b66c9ea87299",
+      "output_bytes": 20253,
+      "output_sha256": "571329cf0b911f095049d92aa28ec44cf812f5540fab6ba33923cabac1cbb63f"
+    },
+    "24": {
+      "courses": 24,
+      "event_count": 132,
+      "input_bytes": 3846,
+      "input_sha256": "96a7ec9653774cba85bbf1c1bc9e7e719bcfab07717fcfcb4ae8e2e8b286d8e4",
+      "output_bytes": 60360,
+      "output_sha256": "0f4522ba7696b8942aecc354f146bd24b992963028fb6ae3e9cc7765564f124a"
+    }
+  },
+  "first_install_invocation_8_courses": {
+    "n": 8,
+    "p50_ms": 67.284093,
+    "p95_ms": 115.069096,
+    "min_ms": 52.792395,
+    "max_ms": 115.069096,
+    "samples_ms": [
+      53.421149,
+      64.560956,
+      52.792395,
+      94.366405,
+      75.48711,
+      70.00723,
+      54.349934,
+      115.069096
+    ]
+  },
+  "warm_processes": {
+    "8": {
+      "n": 30,
+      "p50_ms": 72.713801,
+      "p95_ms": 118.455948,
+      "min_ms": 49.431079,
+      "max_ms": 138.013084,
+      "samples_ms": [
+        68.364578,
+        61.771524,
+        78.763947,
+        57.274706,
+        80.761132,
+        66.781237,
+        71.959905,
+        138.013084,
+        76.805761,
+        92.020289,
+        60.969879,
+        54.695607,
+        69.774351,
+        73.467697,
+        49.431079,
+        53.772909,
+        54.8407,
+        70.242658,
+        54.21378,
+        49.952,
+        89.760744,
+        70.78054,
+        99.36663,
+        73.48932,
+        96.056499,
+        118.455948,
+        103.209686,
+        96.162818,
+        85.870987,
+        98.046066
+      ]
+    },
+    "24": {
+      "n": 30,
+      "p50_ms": 83.565588,
+      "p95_ms": 131.219943,
+      "min_ms": 47.734979,
+      "max_ms": 133.830699,
+      "samples_ms": [
+        51.568881,
+        60.115644,
+        85.706138,
+        83.354637,
+        77.995767,
+        75.901586,
+        131.219943,
+        91.16289,
+        110.79905,
+        76.385657,
+        47.734979,
+        88.606246,
+        69.740499,
+        58.506254,
+        51.351879,
+        104.560582,
+        73.049896,
+        101.95681,
+        119.871811,
+        60.777428,
+        109.080099,
+        73.365447,
+        75.108554,
+        100.558183,
+        83.776539,
+        133.830699,
+        88.800674,
+        82.430167,
+        94.555261,
+        97.867156
+      ]
+    }
+  },
+  "limits": "wall-clock only; not CPU time, memory, GUI latency, actual class scheduling, cold OS cache, production telemetry or a cross-machine comparison"
+}
