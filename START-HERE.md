@@ -2,6 +2,22 @@
 
 This offline calculator uses integer class counts and exact rational targets. It is not a school policy checker, official record system, behavioral predictor or novel theorem. You need Python 3.10+ and no other packages. Only Python 3.12 has been checked so far; this bundle is not a published release.
 
+## Optional local installation
+
+The development wheel installs two console commands in a clean Python environment (no runtime dependencies). Use the wheel obtained from a reviewed local build, not a registry lookup:
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install --no-index --no-deps /path/to/attendance_convergence_planner-0.1.0.dev0-py3-none-any.whl
+attendance-planner --help
+attendance-event-plan --help
+```
+
+To use the event example, extract the matching source archive and pass the explicit path to its fictional `examples/event-plan.json`. The installed commands do not contain or infer real attendance records. Building from source requires local setuptools 77+; no published package or official policy checker is implied.
+
+## Direct source usage
+
 1. Extract the ZIP and open the folder in a terminal.
 2. Project a pattern (A = attend, M = miss):
    ```sh
