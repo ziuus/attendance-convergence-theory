@@ -17,7 +17,8 @@ python3 -m unittest -v test_event_plan.py
 ```
 
 The previous `attendance.py project` and `attendance.py target` commands are
-unchanged. The event planner reads the provided input file; it never
+unchanged. The event planner reads UTF-8 JSON, with or without a leading
+UTF-8 byte order mark (BOM); it never
 automatically creates or updates a profile or source counts. Redirect JSON to
 a file yourself if you want to retain a receipt.
 

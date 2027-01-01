@@ -187,7 +187,7 @@ def main(argv=None):
     parser.add_argument("--json", action="store_true", help="machine-readable per-course receipt")
     args = parser.parse_args(argv)
     try:
-        document = json.loads(args.plan.read_text(encoding="utf-8"), parse_float=Decimal,
+        document = json.loads(args.plan.read_text(encoding="utf-8-sig"), parse_float=Decimal,
                               parse_constant=_invalid_constant, object_pairs_hook=_unique_pairs)
         plan = plan_document(document, args.target)
     except (OSError, ValueError, RecursionError, ArithmeticError) as exc:
