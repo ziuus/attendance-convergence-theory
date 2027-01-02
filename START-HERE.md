@@ -60,6 +60,8 @@ Use your actual reviewed local wheel and digest, not the example placeholder. On
    python3 attendance.py project --attended 65 --total 95 --pattern AAAAA --cycles 1 --json > my-receipt.json
    ```
 
+Both commands emit redirected receipts as UTF-8, regardless of the process locale. JSON is always UTF-8; interactive human-readable text escapes characters a legacy terminal cannot display. Native Windows/macOS have not been tested. Shells may apply their own transcoding.
+
 The program deliberately does not maintain a persistent record, sync, know your timetable or store your data. After each real class update, use your corrected attended/total counts next time. A saved JSON receipt is a projection, not evidence that classes occurred; copy final counts into the next CLI invocation only when those outcomes are confirmed. Empty history has undefined attendance. Exact 100% is unreachable after a historical miss. Invalid commands return an explanation and nonzero exit. Display percentages are rounded; target comparison uses exact fractions.
 
 The CLI is the exact code from the candidate patch listed in SOURCE.json. Original project MIT license included. Full notebook, mathematical docs, tests, installation compatibility and release checks belong to the separate source checkout.

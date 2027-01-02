@@ -10,7 +10,7 @@ from decimal import Decimal
 from fractions import Fraction
 from pathlib import Path
 
-from attendance import Attendance, percentage_target
+from attendance import Attendance, percentage_target, _write_cli_output
 
 
 EVENTS = {"attended", "missed", "cancelled", "pending_leave"}
@@ -59,7 +59,8 @@ def plan_course(course: dict, target: Fraction) -> dict:
     if not isinstance(course, dict) or set(course) != COURSE_FIELDS:
         raise ValueError("each course must contain exactly: " + ", ".join(sorted(COURSE_FIELDS)))
     name = course["name"]
-    if not isinstance(name, str) or not name.strip() or len(name.strip()) > 120 or any(ord(c) < 32 for c in name):
+    if (not isinstance(name, str) or not name.strip() or len(name.strip()) > 120
+            or any(ord(c) < 32 or 0xD800 <= ord(c) <= 0xDFFF for c in name)):
         raise ValueError("course name must be nonempty text (1–120 characters)")
     name = name.strip()
     try:
@@ -192,7 +193,8 @@ def main(argv=None):
         plan = plan_document(document, args.target)
     except (OSError, ValueError, RecursionError, ArithmeticError) as exc:
         parser.error(str(exc))
-    print(json.dumps(plan, ensure_ascii=False, indent=2) if args.json else text_report(plan))
+    _write_cli_output(json.dumps(plan, ensure_ascii=False, indent=2) if args.json else text_report(plan),
+                      machine=args.json)
     return 0
 
 

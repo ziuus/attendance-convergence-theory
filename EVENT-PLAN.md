@@ -20,7 +20,11 @@ The previous `attendance.py project` and `attendance.py target` commands are
 unchanged. The event planner reads UTF-8 JSON, with or without a leading
 UTF-8 byte order mark (BOM); it never
 automatically creates or updates a profile or source counts. Redirect JSON to
-a file yourself if you want to retain a receipt.
+a file yourself if you want to retain a receipt. Redirected reports and JSON
+are emitted as UTF-8 bytes so multilingual course names are preserved. On an
+interactive terminal whose encoding cannot display a character, the human
+report shows an explicit Unicode escape. A shell may apply its own
+redirection transcoding; read saved receipts as UTF-8.
 
 ## Input
 
