@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import sys
 from dataclasses import dataclass
 from fractions import Fraction
 from typing import Iterator
@@ -91,6 +92,23 @@ class Attendance:
         }
 
 
+def _write_cli_output(text: str, *, machine: bool = False) -> None:
+    stream = sys.stdout
+    buffer = getattr(stream, "buffer", None)
+    # File and pipe receipts must be portable, independent of the locale or
+    # PYTHONIOENCODING. JSON is always UTF-8, even on a legacy terminal.
+    if buffer is not None and (machine or not stream.isatty()):
+        buffer.write((text + "\n").encode("utf-8"))
+        buffer.flush()
+        return
+    # A human using a legacy terminal should still see the calculations;
+    # display unsupported glyphs as explicit escapes rather than losing them.
+    if not machine and stream.isatty():
+        encoding = getattr(stream, "encoding", None) or "utf-8"
+        text = text.encode(encoding, errors="backslashreplace").decode(encoding)
+    print(text, file=stream)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -131,19 +149,21 @@ def main(argv: list[str] | None = None) -> int:
         parser.error(str(error))
 
     if args.json:
-        print(json.dumps(result, ensure_ascii=False))
+        _write_cli_output(json.dumps(result, ensure_ascii=False), machine=True)
     else:
+        lines = []
         if result["kind"] == "target":
             needed = result["minimum_consecutive_attends"]
             if needed is None:
-                print("Exact target cannot be reached by attending more classes.")
+                lines.append("Exact target cannot be reached by attending more classes.")
             else:
-                print(f"Minimum consecutive attended classes: {needed}")
+                lines.append(f"Minimum consecutive attended classes: {needed}")
         if result["final"] is not None:
             final = result["final"]
             percent = final["percent_approx"]
             description = f"{percent}% (rounded)" if percent is not None else "percentage undefined"
-            print(f"Attendance: {final['attended']}/{final['total']} — {description}")
+            lines.append(f"Attendance: {final['attended']}/{final['total']} — {description}")
+        _write_cli_output("\n".join(lines))
     return 0
 
 
