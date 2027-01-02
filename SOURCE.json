@@ -1,7 +1,17 @@
 {
-  "base_commit": "b8ec1c342d7737775ace0426ac4b4e776f69dae4",
-  "original_recovery_zip_sha256": "19f66c0184f08f7e5a4c1395a2b27410210b74377bbe3a21712b3b9ea423334a",
-  "candidate_patch_sha256": "7975190589c6d055360e2647273c39212ee07f8bcc5b24e18e28f2f48a41efa1",
-  "attendance_py_sha256": "0b1536abf2b1552c621bf3058917a07ae35d7d40ef0eb9f7a4208dc0dc15bee2",
-  "license_blob_sha1": "9d59d109c6a2a5cfdbf05017c5eb3bb524aaeceb"
+  "historical_recovery": {
+    "base_commit": "b8ec1c342d7737775ace0426ac4b4e776f69dae4",
+    "original_recovery_zip_sha256": "19f66c0184f08f7e5a4c1395a2b27410210b74377bbe3a21712b3b9ea423334a",
+    "candidate_patch_sha256": "7975190589c6d055360e2647273c39212ee07f8bcc5b24e18e28f2f48a41efa1",
+    "attendance_py_sha256": "0b1536abf2b1552c621bf3058917a07ae35d7d40ef0eb9f7a4208dc0dc15bee2",
+    "license_blob_sha1": "9d59d109c6a2a5cfdbf05017c5eb3bb524aaeceb"
+  },
+  "reviewed_source": {
+    "commit": "e81593a4968891db5722c03f785f87ccddb400d1",
+    "file_sha256": {
+      "attendance.py": "9652b4108538788c1af430ed41221c80ebb01d501a278fe9c9462c9cd21f5e19",
+      "event_plan.py": "c88011dda74f313920c6945e5854353b0fc0d19744667ca11daaf9bf485ccba2",
+      "LICENSE": "b761ab551d2824e6b5b3a59d194f92d03fe9938a1e5e6175a7097497a02df0ed"
+    }
+  }
 }
